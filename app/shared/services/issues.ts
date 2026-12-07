@@ -1,4 +1,4 @@
-import { LiveTable, LiveView, sql, ForbiddenError, ValidationError } from "@elements/app";
+import { LiveTable, LiveView, sql, ForbiddenError, ValidationError, db } from "@elements/app";
 import { isMemberOrThrow } from "#app/shared/services/projects";
 
 export type IssueStatus = "unresolved" | "resolved" | "ignored";
@@ -63,13 +63,13 @@ function readOnly(): never {
  * the schema migration).
  */
 export let issues: LiveTable<Issue> = new LiveTable<Issue>({
-  select: (p: { projectId?: string; id?: string }) => sql<Issue>(`
+  select: (p: { projectId?: string; id?: string }) => sql`
     select id, createdAt, projectId, title, culprit, status, assigneeId,
            eventCount, userCount, firstSeen, lastSeen, resolvedAt, regressedAt
       from issues
      where (${p.projectId ?? null}::uuid is null or projectId = ${p.projectId ?? null}::uuid)
        and (${p.id ?? null}::uuid is null or id = ${p.id ?? null}::uuid)
-  `),
+  `,
 
   insert: readOnly,
   delete: readOnly,
@@ -82,16 +82,16 @@ export let issues: LiveTable<Issue> = new LiveTable<Issue>({
     }
 
     if (item.assigneeId) {
-      let member = !sql(`
+      let member = !db.query`
         select 1 from projectMembers where projectId = ${item.projectId} and userId = ${item.assigneeId}
-      `).empty();
+      `.empty();
 
       if (!member) {
         throw new ValidationError("The assignee must be a member of the project.");
       }
     }
 
-    return sql<Issue>(`
+    return db.query<Issue>`
       update issues
          set status = ${item.status},
              assigneeId = ${item.assigneeId},
@@ -99,7 +99,7 @@ export let issues: LiveTable<Issue> = new LiveTable<Issue>({
        where id = ${item.id} and projectId = ${item.projectId}
       returning id, createdAt, projectId, title, culprit, status, assigneeId,
                 eventCount, userCount, firstSeen, lastSeen, resolvedAt, regressedAt
-    `).firstOrThrow("No such issue.");
+    `.firstOrThrow("No such issue.");
   },
 });
 
@@ -128,13 +128,13 @@ export let issueBuckets: LiveTable<IssueBucket> = new LiveTable<IssueBucket>({
 export let projectBuckets: LiveTable<IssueBucket> = new LiveTable<IssueBucket>({
   table: "issue_buckets",
 
-  select: (p: { projectId?: string }) => sql<IssueBucket>(`
+  select: (p: { projectId?: string }) => sql`
     select b.id, i.projectId, b.issueId, b.bucketAt, b.total
       from issueBuckets b
       join issues i on i.id = b.issueId
      where i.projectId = ${p.projectId ?? null}::uuid
        and b.bucketAt > now() - interval '7 days'
-  `),
+  `,
 
   insert: readOnly,
   update: readOnly,

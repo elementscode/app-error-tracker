@@ -1,4 +1,4 @@
-import { Request, Response, sql, NotFoundError } from "@elements/app";
+import { Request, Response, NotFoundError, db } from "@elements/app";
 import html from "./template";
 import { projectOrThrow, myProjects, membersOf } from "#app/shared/services/projects";
 import { issues, events, issueTags, issueBuckets } from "#app/shared/services/issues";
@@ -8,7 +8,7 @@ export default function route(req: Request, res: Response) {
   let issueId = req.params.issueId;
 
   let found = /^[0-9a-f-]{36}$/.test(issueId)
-    && !sql(`select 1 from issues where id = ${issueId} and projectId = ${project.id}`).empty();
+    && !db.query`select 1 from issues where id = ${issueId} and projectId = ${project.id}`.empty();
 
   if (!found) {
     throw new NotFoundError("No such issue.");

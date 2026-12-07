@@ -1,4 +1,4 @@
-import { Request, Response, sql, tx } from "@elements/app";
+import { Request, Response, db } from "@elements/app";
 import { NotifyIssueJob } from "#app/jobs/notify-issue";
 import { normalizeEvent, NormalizedEvent } from "./event";
 
@@ -11,14 +11,10 @@ interface Ingested {
 
 /**
  * The snippet posts as text/plain so the browser sends it without a CORS
- * preflight, which means the body arrives unparsed.
+ * preflight, so the route parses the bytes as JSON whatever the content type.
  */
 function readBody(req: Request): unknown {
-  if (req.body && typeof req.body === "object" && !Buffer.isBuffer(req.body) && Object.keys(req.body).length > 0) {
-    return req.body;
-  }
-
-  let raw = req.bodyBuffer?.toString("utf8") ?? (typeof req.body === "string" ? req.body : "");
+  let raw = req.bytes().toString("utf8");
   if (!raw) {
     return null;
   }
@@ -47,11 +43,11 @@ function keyFrom(req: Request, body: unknown): string {
 }
 
 export function ingestEvent(projectId: string, e: NormalizedEvent): Ingested {
-  return tx(() => {
-    let result = sql<Ingested>(`
+  return db.tx(() => {
+    let result = db.query<Ingested>`
       select * from ingestEvent(${projectId}, ${e.type}, ${e.message}, ${e.stack}, ${e.url}, ${e.browser},
                                 ${e.os}, ${e.userAgent}, ${e.release}, ${e.userKey}, ${e.at})
-    `).firstOrThrow();
+    `.firstOrThrow();
 
     if (result.rIsNew || result.rRegressed) {
       new NotifyIssueJob({
@@ -89,7 +85,7 @@ export default function route(req: Request, res: Response) {
     return { error: "Missing DSN key. Pass it as ?key=, an X-Faultkeep-Key header, or a key field." };
   }
 
-  let project = sql<{ id: string }>(`select id from projects where dsnKey = ${key}`).first();
+  let project = db.query<{ id: string }>`select id from projects where dsnKey = ${key}`.first();
   if (!project) {
     res.status(401);
     return { error: "Unknown DSN key." };

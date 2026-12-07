@@ -1,4 +1,4 @@
-import { sql, session, ForbiddenError, NotFoundError, ValidationError } from "@elements/app";
+import { session, ForbiddenError, NotFoundError, ValidationError, db } from "@elements/app";
 
 export interface Project {
   id: string;
@@ -15,10 +15,10 @@ export interface Member {
 export function isMemberOrThrow(projectId: string) {
   session.isLoggedInOrThrow();
 
-  let member = !sql(`
+  let member = !db.query`
     select 1 from projectMembers
      where projectId = ${projectId} and userId = ${session.getOrThrow("userId")}
-  `).empty();
+  `.empty();
 
   if (!member) {
     throw new ForbiddenError("You are not a member of this project.");
@@ -33,28 +33,28 @@ export function projectOrThrow(projectId: string): Project {
 
   isMemberOrThrow(projectId);
 
-  return sql<Project>(`select id, name, dsnKey from projects where id = ${projectId}`)
+  return db.query<Project>`select id, name, dsnKey from projects where id = ${projectId}`
     .firstOrThrow("No such project.");
 }
 
 export function myProjects(): Project[] {
-  return sql<Project>(`
+  return db.query<Project>`
     select p.id, p.name, p.dsnKey
       from projects p
       join projectMembers m on m.projectId = p.id
      where m.userId = ${session.getOrThrow("userId")}
      order by p.createdAt
-  `).all();
+  `.all();
 }
 
 export function membersOf(projectId: string): Member[] {
-  return sql<Member>(`
+  return db.query<Member>`
     select u.id, u.name, u.email
       from users u
       join projectMembers m on m.userId = u.id
      where m.projectId = ${projectId}
      order by u.name
-  `).all();
+  `.all();
 }
 
 /** @rpc */
@@ -66,11 +66,11 @@ export function createProject(name: string): Project {
     throw new ValidationError("Give the project a name.");
   }
 
-  let project = sql<Project>(`
+  let project = db.query<Project>`
     insert into projects (name) values (${trimmed}) returning id, name, dsnKey
-  `).firstOrThrow();
+  `.firstOrThrow();
 
-  sql(`insert into projectMembers (projectId, userId) values (${project.id}, ${session.getOrThrow("userId")})`);
+  db.query`insert into projectMembers (projectId, userId) values (${project.id}, ${session.getOrThrow("userId")})`;
 
   return project;
 }
@@ -79,15 +79,15 @@ export function createProject(name: string): Project {
 export function addMember(projectId: string, email: string): Member {
   isMemberOrThrow(projectId);
 
-  let user = sql<Member>(`select id, name, email from users where email = ${email.trim().toLowerCase()}`).first();
+  let user = db.query<Member>`select id, name, email from users where email = ${email.trim().toLowerCase()}`.first();
   if (!user) {
     throw new ValidationError("No account uses that email. Ask them to sign up first.");
   }
 
-  sql(`
+  db.query`
     insert into projectMembers (projectId, userId) values (${projectId}, ${user.id})
     on conflict (projectId, userId) do nothing
-  `);
+  `;
 
   return user;
 }

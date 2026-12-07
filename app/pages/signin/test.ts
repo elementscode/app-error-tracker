@@ -1,11 +1,11 @@
-import { test, assert, sql, session, AuthError } from "@elements/app";
+import { test, assert, session, AuthError, db } from "@elements/app";
 import { signin, signup } from "#app/shared/services/auth";
 
 test("signin", () => {
   // Emails are unique and other test files insert users too.
   function ada(): string {
     let email = `ada.${crypto.randomUUID().slice(0, 8)}@t.dev`;
-    sql(`insert into users (email, name, passwordHash) values (${email}, 'Ada', crypt('correct-horse', genSalt('bf', 4)))`);
+    db.query`insert into users (email, name, passwordHash) values (${email}, 'Ada', crypt('correct-horse', genSalt('bf', 4)))`;
 
     return email;
   }

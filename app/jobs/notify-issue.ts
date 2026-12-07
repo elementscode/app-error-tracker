@@ -1,4 +1,4 @@
-import { Job, email, sql } from "@elements/app";
+import { Job, email, db } from "@elements/app";
 import IssueAlertEmail from "#app/emails/issue-alert";
 
 export interface NotifyIssueJobFields {
@@ -27,23 +27,23 @@ export class NotifyIssueJob extends Job<NotifyIssueJobFields> {
   run() {
     let { issueId, eventId, kind } = this.fields;
 
-    let row = sql<AlertRow>(`
+    let row = db.query<AlertRow>`
       select i.projectId, p.name as projectName, i.title, i.culprit, e.url, e.release, e.browser
         from issues i
         join projects p on p.id = i.projectId
         join events e on e.id = ${eventId}
        where i.id = ${issueId}
-    `).first();
+    `.first();
 
     if (!row) {
       return;
     }
 
-    let to = sql<{ email: string }>(`
+    let to = db.query<{ email: string }>`
       select u.email from users u
         join projectMembers m on m.userId = u.id
        where m.projectId = ${row.projectId}
-    `).all().map((u) => u.email);
+    `.all().map((u) => u.email);
 
     if (to.length === 0) {
       return;
