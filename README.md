@@ -1,12 +1,10 @@
 ![An error tracker with email alerts, built by Claude Code on Elements: the Storefront project's issue list with error types, New and Regressed pills, seven-day sparklines, event and user counts, and first and last seen.](https://elements.dev/demos/01a0f45b-e5ae-722d-9405-0ab9735d61ba/poster?v=ee8c86f7bfb8)
 
-# An error tracker with email alerts, built by Claude Code on Elements
+# Build your own error tracker
 
-> Faultkeep is a full-stack app built with Claude Code on Elements.
+This repo is an finished error tracker, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
 
-A paste-in snippet reports uncaught errors, grouped by stack trace into live issues with charts, triage and email alerts.
-
-Use this demo as inspiration, or as the starting point for your own app. Your agent creates a new app with this one as the scaffold, and you prompt it to add whatever features you want. The [demo page](https://elements.dev/demos/01a0f45b-e5ae-722d-9405-0ab9735d61ba) has the prompt that built this app.
+A paste-in snippet reports uncaught errors, grouped by stack trace into live issues with charts, triage and email alerts. The [demo page](https://elements.dev/demos/01a0f45b-e5ae-722d-9405-0ab9735d61ba) has the prompt that built this app. The source is MIT licensed.
 
 ## Run it on your machine
 
