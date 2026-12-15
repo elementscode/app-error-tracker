@@ -4,8 +4,8 @@ export const MIN_PASSWORD = 8;
 
 /** Seeded in development, shown on the sign-in page. */
 export const DEMO_LOGINS = [
-  { id: "ada", email: "ada@faultkeep.test", name: "Ada Lovelace", password: "faultkeep" },
-  { id: "grace", email: "grace@faultkeep.test", name: "Grace Hopper", password: "faultkeep" },
+  { id: "ada", email: "ada@example.com", name: "Ada Lovelace", password: "demo" },
+  { id: "grace", email: "grace@example.com", name: "Grace Hopper", password: "demo" },
 ];
 
 interface User {

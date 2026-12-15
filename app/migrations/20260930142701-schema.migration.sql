@@ -1,4 +1,4 @@
--- faultkeep schema
+-- error tracker schema
 
 create or replace function touchUpdatedAt()
 returns trigger

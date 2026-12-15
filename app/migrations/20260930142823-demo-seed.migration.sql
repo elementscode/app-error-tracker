@@ -3,8 +3,8 @@
 select setseed(0.4242);
 
 insert into users (email, name, passwordHash) values
-  ('ada@faultkeep.test', 'Ada Lovelace', crypt('faultkeep', genSalt('bf', 12))),
-  ('grace@faultkeep.test', 'Grace Hopper', crypt('faultkeep', genSalt('bf', 12)));
+  ('ada@example.com', 'Ada Lovelace', crypt('demo', genSalt('bf', 12))),
+  ('grace@example.com', 'Grace Hopper', crypt('demo', genSalt('bf', 12)));
 
 insert into projects (name, dsnKey) values
   ('Storefront', 'fk_5f0c3e9a1b7d4c28a6e1f3b9d2c7a410'),
@@ -33,7 +33,7 @@ create temp table seedIssues (
 insert into seedIssues (project, errorType, message, stack, weight, startDays, endDays, bias, userPool, browsers, urls, finalStatus, assignee) values
   ('Storefront', 'TypeError', 'Cannot read properties of undefined (reading ''price'')',
    E'TypeError: Cannot read properties of undefined (reading ''price'')\n    at CartLine.render (https://shop.example.com/assets/cart.8f3a21c4.js:214:31)\n    at renderLines (https://shop.example.com/assets/cart.8f3a21c4.js:188:12)\n    at Array.map (<anonymous>)\n    at CartDrawer.update (https://shop.example.com/assets/cart.8f3a21c4.js:97:22)\n    at HTMLButtonElement.onAddToCart (https://shop.example.com/assets/product.2b9e7d10.js:61:9)',
-   420, 7, 0, 1.0, 180, null, array['/products/linen-shirt', '/products/canvas-tote', '/cart', '/products/wool-scarf'], 'unresolved', 'ada@faultkeep.test'),
+   420, 7, 0, 1.0, 180, null, array['/products/linen-shirt', '/products/canvas-tote', '/cart', '/products/wool-scarf'], 'unresolved', 'ada@example.com'),
 
   ('Storefront', 'TypeError', 'Failed to fetch',
    E'TypeError: Failed to fetch\n    at fetchInventory (https://shop.example.com/assets/api.41c7e9b2.js:38:18)\n    at loadProduct (https://shop.example.com/assets/product.2b9e7d10.js:22:25)\n    at async ProductPage.mount (https://shop.example.com/assets/product.2b9e7d10.js:14:5)',
@@ -45,7 +45,7 @@ insert into seedIssues (project, errorType, message, stack, weight, startDays, e
 
   ('Storefront', 'TypeError', 'undefined is not an object (evaluating ''wallet.canMakePayments'')',
    E'canShowWalletPay@https://shop.example.com/assets/checkout.c2a91f37.js:88:42\nPaymentButtons@https://shop.example.com/assets/checkout.c2a91f37.js:120:18\nmount@https://shop.example.com/assets/vendor.77ab0c3d.js:4411:9',
-   90, 5, 0, 1.0, 70, array['Safari 17.6|macOS', 'Mobile Safari 17.6|iOS'], array['/checkout', '/cart'], 'unresolved', 'grace@faultkeep.test'),
+   90, 5, 0, 1.0, 70, array['Safari 17.6|macOS', 'Mobile Safari 17.6|iOS'], array['/checkout', '/cart'], 'unresolved', 'grace@example.com'),
 
   ('Storefront', 'Error', 'Payment intent confirmation timed out after 15000ms',
    E'Error: Payment intent confirmation timed out after 15000ms\n    at confirmPayment (https://shop.example.com/assets/checkout.c2a91f37.js:412:13)\n    at async CheckoutForm.submit (https://shop.example.com/assets/checkout.c2a91f37.js:356:7)',
@@ -53,7 +53,7 @@ insert into seedIssues (project, errorType, message, stack, weight, startDays, e
 
   ('Storefront', 'RangeError', 'Invalid time value',
    E'RangeError: Invalid time value\n    at Date.toISOString (<anonymous>)\n    at formatDeliveryDate (https://shop.example.com/assets/shipping.5e0b3c92.js:27:30)\n    at ShippingOptions.render (https://shop.example.com/assets/shipping.5e0b3c92.js:74:16)',
-   45, 7, 3.2, 1.0, 40, null, array['/checkout/shipping'], 'resolved', 'ada@faultkeep.test'),
+   45, 7, 3.2, 1.0, 40, null, array['/checkout/shipping'], 'resolved', 'ada@example.com'),
 
   ('Storefront', 'SyntaxError', 'Unexpected token ''<'', "<!DOCTYPE "... is not valid JSON',
    E'SyntaxError: Unexpected token ''<'', "<!DOCTYPE "... is not valid JSON\n    at JSON.parse (<anonymous>)\n    at parseResponse (https://shop.example.com/assets/api.41c7e9b2.js:71:17)\n    at async fetchReviews (https://shop.example.com/assets/reviews.9a1d6f04.js:18:20)',
@@ -61,7 +61,7 @@ insert into seedIssues (project, errorType, message, stack, weight, startDays, e
 
   ('Storefront', 'TypeError', 'Cannot read properties of null (reading ''addEventListener'')',
    E'TypeError: Cannot read properties of null (reading ''addEventListener'')\n    at initSearch (https://shop.example.com/assets/search.e61b2a75.js:9:14)\n    at https://shop.example.com/assets/main.13c0f8d9.js:33:3',
-   30, 4, 2, 1.0, 28, null, array['/search', '/'], 'resolved', 'grace@faultkeep.test'),
+   30, 4, 2, 1.0, 28, null, array['/search', '/'], 'resolved', 'grace@example.com'),
 
   ('Storefront', 'Error', 'ResizeObserver loop completed with undelivered notifications.',
    '',
@@ -69,7 +69,7 @@ insert into seedIssues (project, errorType, message, stack, weight, startDays, e
 
   ('Admin Dashboard', 'TypeError', 'Cannot read properties of undefined (reading ''map'')',
    E'TypeError: Cannot read properties of undefined (reading ''map'')\n    at OrdersTable.renderRows (https://admin.example.com/static/orders.3c8e1a0f.js:142:28)\n    at OrdersTable.render (https://admin.example.com/static/orders.3c8e1a0f.js:120:17)\n    at commitRoot (https://admin.example.com/static/vendor.b04d2e7a.js:8812:5)',
-   180, 7, 0, 1.0, 24, null, array['/orders', '/orders?status=pending'], 'unresolved', 'grace@faultkeep.test'),
+   180, 7, 0, 1.0, 24, null, array['/orders', '/orders?status=pending'], 'unresolved', 'grace@example.com'),
 
   ('Admin Dashboard', 'Error', 'Chart container has zero width',
    E'Error: Chart container has zero width\n    at RevenueChart.mount (https://admin.example.com/static/charts.71f9c3b6.js:56:11)\n    at Dashboard.didMount (https://admin.example.com/static/dashboard.4a2e0d18.js:33:14)',
@@ -89,7 +89,7 @@ insert into seedIssues (project, errorType, message, stack, weight, startDays, e
 
   ('Admin Dashboard', 'RangeError', 'Maximum call stack size exceeded',
    E'RangeError: Maximum call stack size exceeded\n    at flattenTree (https://admin.example.com/static/permissions.c7d1e4a2.js:15:20)\n    at flattenTree (https://admin.example.com/static/permissions.c7d1e4a2.js:18:14)\n    at flattenTree (https://admin.example.com/static/permissions.c7d1e4a2.js:18:14)',
-   25, 5, 1.2, 1.0, 9, null, array['/settings/roles'], 'resolved', 'ada@faultkeep.test');
+   25, 5, 1.2, 1.0, 9, null, array['/settings/roles'], 'resolved', 'ada@example.com');
 
 update seedIssues set fingerprint = fkFingerprint(errorType, message, stack);
 
