@@ -1,5 +1,5 @@
 import "./style.css";
-import { Button } from "@elements/ui/button";
+import { ButtonLink } from "@elements/ui/button";
 
 <html lang="en" class="page-errors-unhandled">
   <body class="error-page center">
@@ -8,8 +8,8 @@ import { Button } from "@elements/ui/button";
       <h1>Something went wrong.</h1>
       <p>We're looking into it. Please try again in a moment.</p>
       <nav class="cluster error-actions">
-        <Button variant="primary" href="javascript:location.reload()">Try again</Button>
-        <Button variant="link" href="/">Go home</Button>
+        <ButtonLink variant="primary" href="javascript:location.reload()">Try again</ButtonLink>
+        <ButtonLink variant="link" href="/">Go home</ButtonLink>
       </nav>
     </main>
   </body>

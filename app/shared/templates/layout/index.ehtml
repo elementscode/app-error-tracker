@@ -3,7 +3,7 @@ import { redirect, session } from "@elements/app";
 import { signout } from "#app/shared/services/auth";
 import { Project } from "#app/shared/services/projects";
 import { Button } from "@elements/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@elements/ui/tabs";
+import { Tabs, TabsList, TabsTriggerLink } from "@elements/ui/tabs";
 
 function onSignOut() {
   signout();
@@ -41,8 +41,8 @@ function onSignOut() {
       <nav e:if={current} class="subnav" aria-label="Project">
         <Tabs value={section}>
           <TabsList label="Project">
-            <TabsTrigger value="issues" href={`/projects/${current!.id}`}>Issues</TabsTrigger>
-            <TabsTrigger value="settings" href={`/projects/${current!.id}/settings`}>Setup &amp; DSN</TabsTrigger>
+            <TabsTriggerLink value="issues" href={`/projects/${current!.id}`}>Issues</TabsTriggerLink>
+            <TabsTriggerLink value="settings" href={`/projects/${current!.id}/settings`}>Setup &amp; DSN</TabsTriggerLink>
           </TabsList>
         </Tabs>
       </nav>

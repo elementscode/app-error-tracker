@@ -64,14 +64,14 @@ function useLogin(form: SigninForm, email: string, password: string) {
                        name="email"
                        value={form.email}
                        placeholder="you@company.com"
-                       attrs={{ autocomplete: "email", autocapitalize: "none", spellcheck: "false" }} />
+                       autocomplete="email" autocapitalize="none" spellcheck="false" />
               </Field>
 
               <Field label="Password" required>
                 <Input type="password"
                        name="password"
                        value={form.password}
-                       attrs={{ autocomplete: "current-password" }} />
+                       autocomplete="current-password" />
               </Field>
 
               <Button type="submit" variant="primary" block loading={form.busy}>Sign in</Button>

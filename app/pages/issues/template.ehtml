@@ -9,7 +9,7 @@ import { NativeSelect } from "@elements/ui/native-select";
 import { Input } from "@elements/ui/input";
 import { Badge } from "@elements/ui/badge";
 import { Avatar } from "@elements/ui/avatar";
-import { Button } from "@elements/ui/button";
+import { ButtonLink } from "@elements/ui/button";
 import { Empty, EmptyContent } from "@elements/ui/empty";
 import favicon from "#app/shared/assets/favicons/favicon.svg";
 
@@ -137,13 +137,13 @@ function setSort(state: ListState, sort: SortKey) {
           </Tabs>
 
           <div class="issues-filters row">
-            <Input type="search" value={state.q} placeholder="Filter issues" size="sm" class="issue-search" attrs={{ "aria-label": "Filter issues" }} />
-            <NativeSelect value={state.who} size="sm" attrs={{ "aria-label": "Assignee" }}>
+            <Input type="search" value={state.q} placeholder="Filter issues" size="sm" class="issue-search" aria-label="Filter issues" />
+            <NativeSelect value={state.who} size="sm" aria-label="Assignee">
               <option value="anyone">Anyone</option>
               <option value="me">Assigned to me</option>
               <option value="unassigned">Unassigned</option>
             </NativeSelect>
-            <NativeSelect value={state.sort} size="sm" attrs={{ "aria-label": "Sort by" }}>
+            <NativeSelect value={state.sort} size="sm" aria-label="Sort by">
               <option value="lastSeen">Last seen</option>
               <option value="eventCount">Most events</option>
               <option value="userCount">Most users</option>
@@ -191,8 +191,8 @@ function setSort(state: ListState, sort: SortKey) {
                   <span class="when"><span class="stat-label">last </span>{timeAgo(issue.lastSeen, now.value)}</span>
                 </div>
                 <span class="issue-assignee">
-                  <Avatar e:if={issue.assigneeId} size="sm" alt={memberName(members, issue.assigneeId)} attrs={{ title: `Assigned to ${memberName(members, issue.assigneeId)}` }} />
-                  <Avatar e:else size="sm" attrs={{ title: "Unassigned" }} />
+                  <Avatar e:if={issue.assigneeId} size="sm" alt={memberName(members, issue.assigneeId)} title={`Assigned to ${memberName(members, issue.assigneeId)}`} />
+                  <Avatar e:else size="sm" title="Unassigned" />
                 </span>
               </a>
             </li>
@@ -200,7 +200,7 @@ function setSort(state: ListState, sort: SortKey) {
 
           <Empty e:elseif={issues.length === 0} title="No errors yet" description="Add the snippet to your site and errors will show up here as they happen.">
             <EmptyContent>
-              <Button variant="primary" href={`/projects/${project.id}/settings`}>Set up the snippet</Button>
+              <ButtonLink variant="primary" href={`/projects/${project.id}/settings`}>Set up the snippet</ButtonLink>
             </EmptyContent>
           </Empty>
 
