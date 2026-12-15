@@ -19,7 +19,7 @@ interface Trigger {
 
 declare global {
   interface Window {
-    faultkeep?: { setUser(user: unknown): void; capture(error: unknown): void };
+    errorTracker?: { setUser(user: unknown): void; capture(error: unknown): void };
   }
 }
 
@@ -81,7 +81,7 @@ function onTrigger(t: Trigger, log: Sent[]) {
 }
 
 function setDemoUser() {
-  window.faultkeep?.setUser({ id: `visitor-${Math.floor(Math.random() * 90) + 10}` });
+  window.errorTracker?.setUser({ id: `visitor-${Math.floor(Math.random() * 90) + 10}` });
 }
 
 <html lang="en" class="page-try" (
@@ -89,7 +89,7 @@ function setDemoUser() {
   private log: Sent[] = [],
 ) oninit={() => setTimeout(setDemoUser, 50)}>
   <head>
-    <title>Test page · {project.name} · faultkeep</title>
+    <title>Test page · {project.name} · Error Tracker</title>
     <meta name="description" content="Trigger test errors">
     <link rel="icon" type="image/svg+xml" href={favicon} />
     <script src="/sdk.js" data-key={project.dsnKey} data-release="try@1.0.0"></script>
@@ -100,7 +100,7 @@ function setDemoUser() {
         <Brand />
         <div class="try-head stack is-xs">
           <h1>Test page for {project.name}</h1>
-          <p>This page runs the faultkeep snippet with the {project.name} key. Each button throws a real, uncaught error.</p>
+          <p>This page runs the Error Tracker snippet with the {project.name} key. Each button throws a real, uncaught error.</p>
         </div>
 
         <div class="try-grid">

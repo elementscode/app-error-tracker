@@ -3,14 +3,14 @@ import { Request, Response } from "@elements/app";
 /**
  * The browser snippet. A page includes it with its DSN key:
  *
- *   <script src="https://faultkeep.example/sdk.js" data-key="fk_..." data-release="web@1.2.0"></script>
+ *   <script src="https://errors.example/sdk.js" data-key="fk_..." data-release="web@1.2.0"></script>
  *
  * It reports uncaught errors and unhandled promise rejections, and exposes
- * `faultkeep.setUser(user)` and `faultkeep.capture(error)`.
+ * `errorTracker.setUser(user)` and `errorTracker.capture(error)`.
  */
 const SDK = `(function () {
   var script = document.currentScript;
-  if (!script || window.faultkeep) return;
+  if (!script || window.errorTracker) return;
 
   var key = script.getAttribute("data-key");
   var release = script.getAttribute("data-release") || "";
@@ -61,7 +61,7 @@ const SDK = `(function () {
     send(reason instanceof Error ? reason : null, "Unhandled rejection: " + (typeof reason === "string" ? reason : JSON.stringify(reason)));
   });
 
-  window.faultkeep = {
+  window.errorTracker = {
     setUser: function (u) { user = u; },
     capture: function (error) { send(error); }
   };

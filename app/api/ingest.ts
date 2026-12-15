@@ -27,7 +27,7 @@ function readBody(req: Request): unknown {
 }
 
 function keyFrom(req: Request, body: unknown): string {
-  let header = req.headers["x-faultkeep-key"];
+  let header = req.headers["x-error-tracker-key"];
   if (typeof header === "string" && header) {
     return header;
   }
@@ -64,7 +64,7 @@ export function ingestEvent(projectId: string, e: NormalizedEvent): Ingested {
 export default function route(req: Request, res: Response) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Faultkeep-Key");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Error-Tracker-Key");
 
   if (req.method === "OPTIONS") {
     res.status(204);
@@ -82,7 +82,7 @@ export default function route(req: Request, res: Response) {
   let key = keyFrom(req, body);
   if (!key) {
     res.status(401);
-    return { error: "Missing DSN key. Pass it as ?key=, an X-Faultkeep-Key header, or a key field." };
+    return { error: "Missing DSN key. Pass it as ?key=, an X-Error-Tracker-Key header, or a key field." };
   }
 
   let project = db.query<{ id: string }>`select id from projects where dsnKey = ${key}`.first();

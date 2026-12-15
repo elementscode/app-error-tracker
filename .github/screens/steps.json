@@ -1,0 +1,75 @@
+{
+ "base": "http://localhost:4118",
+ "out": "/Users/cmather/elements/projects/demos/_shots/error-tracker",
+ "debugPort": 9418,
+ "steps": [
+  {
+   "goto": "/signin"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "type": "input[name=email]",
+   "text": "ada@faultkeep.test"
+  },
+  {
+   "type": "input[name=password]",
+   "text": "faultkeep"
+  },
+  {
+   "click": "button[type=submit]"
+  },
+  {
+   "wait": 2000
+  },
+  {
+   "goto": "/projects"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "eval": "document.querySelector('a.project-link').click()"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "shot": "issues"
+  },
+  {
+   "eval": "document.querySelector('a.issue-row').click()"
+  },
+  {
+   "goto": "/projects"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "eval": "document.querySelector('a.project-link').click()"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "eval": "[...document.querySelectorAll('[role=tab],button')].find(b=>/^All/.test(b.textContent.trim())).click()"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "shot": "all-issues"
+  },
+  {
+   "eval": "document.querySelectorAll('a.issue-row')[2].click()"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "shot": "regression"
+  }
+ ]
+}

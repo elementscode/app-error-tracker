@@ -110,7 +110,7 @@ function setSort(state: ListState, sort: SortKey) {
   private now: { value: Date } = { value: new Date() },
 ) oninit={() => setInterval(() => onTick(now), 1000)}>
   <head>
-    <title>Issues · {project.name} · faultkeep</title>
+    <title>Issues · {project.name} · Error Tracker</title>
     <meta name="description" content={`Issues in ${project.name}`}>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

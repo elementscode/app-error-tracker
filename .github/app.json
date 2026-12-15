@@ -1,0 +1,86 @@
+{
+  "app": "faultkeep",
+  "slug": "error-tracker",
+  "name": "Error Tracker",
+  "kind": "error tracker",
+  "lede": "An open source error tracker for a web app team, with a paste-in snippet, issues grouped by stack trace, charts for each issue and email alerts. You customize the error tracker with your AI agent as your team's needs change.",
+  "features": [
+    {
+      "title": "Snippet",
+      "text": "Paste one script tag into a site. Uncaught errors and unhandled promise rejections from every visitor's browser arrive in the project."
+    },
+    {
+      "title": "Grouped issues",
+      "text": "Events with the same stack trace become one issue. The issue list shows the event count, the user count, a seven-day chart and when the issue was first and last seen."
+    },
+    {
+      "title": "Issue detail",
+      "text": "Each issue shows its events over 24 hours or seven days, the stack trace with the failing line, and the browsers, operating systems, releases and URLs behind the events."
+    },
+    {
+      "title": "Triage",
+      "text": "A member assigns an issue to a teammate, resolves it or ignores it. A resolved issue that happens again opens again and is marked Regressed."
+    },
+    {
+      "title": "Email alerts",
+      "text": "Every member of a project gets an email when a new issue appears and when a resolved issue comes back."
+    },
+    {
+      "title": "Projects and members",
+      "text": "Each project has its own key and its own issues. A member adds a teammate to a project by email."
+    }
+  ],
+  "shots": [
+    {
+      "key": "issues",
+      "label": "Issue list",
+      "text": "A project's unresolved issues with seven-day charts, event counts, user counts and assignees."
+    },
+    {
+      "key": "all-issues",
+      "label": "All issues",
+      "text": "The same list with resolved and ignored issues included, each marked with its status."
+    },
+    {
+      "key": "issue",
+      "label": "Issue",
+      "text": "One issue with its totals, its events over time and the browsers, operating systems and releases behind the events."
+    },
+    {
+      "key": "regression",
+      "label": "Regression",
+      "text": "An issue that was resolved and then happened again, marked Regressed and open again."
+    }
+  ],
+  "requests": [
+    "Add a comment thread to each issue so the team can discuss a fix.",
+    "Post a message to our Slack channel when a new issue appears.",
+    "Let me link an issue to a GitHub issue and show the link on the issue page."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "Issues, events and charts update on every open issue list and issue page when a new error arrives or a member changes an issue."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Accounts for the team, and projects that only their members can open."
+    },
+    {
+      "title": "Jobs",
+      "text": "A background job sends the alert email for each new or regressed issue."
+    },
+    {
+      "title": "Email",
+      "text": "The alert email names the project, the error, the release and the browser, and links to the issue."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly, such as the one that creates a project or adds a member."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample data, and the build applies each file."
+    }
+  ]
+}

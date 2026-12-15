@@ -34,8 +34,8 @@ function onSubmit(form: SignupForm) {
   private form: SignupForm = { name: "", email: "", password: "", error: "", busy: false },
 )>
   <head>
-    <title>Create an account · faultkeep</title>
-    <meta name="description" content="Create a faultkeep account.">
+    <title>Create an account · Error Tracker</title>
+    <meta name="description" content="Create an Error Tracker account.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

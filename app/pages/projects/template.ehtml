@@ -39,8 +39,8 @@ function onCreate(form: NewProjectForm) {
   private form: NewProjectForm = { name: "", error: "" },
 )>
   <head>
-    <title>Projects · faultkeep</title>
-    <meta name="description" content="Your faultkeep projects">
+    <title>Projects · Error Tracker</title>
+    <meta name="description" content="Your Error Tracker projects">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

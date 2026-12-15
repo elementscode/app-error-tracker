@@ -40,8 +40,8 @@ function useLogin(form: SigninForm, email: string, password: string) {
   private form: SigninForm = { email: "", password: "", error: "", busy: false },
 )>
   <head>
-    <title>Sign in · faultkeep</title>
-    <meta name="description" content="Sign in to faultkeep, error tracking for web apps.">
+    <title>Sign in · Error Tracker</title>
+    <meta name="description" content="Sign in to Error Tracker, error tracking for web apps.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

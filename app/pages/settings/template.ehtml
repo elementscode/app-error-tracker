@@ -24,7 +24,7 @@ function snippet(origin: string, key: string): string {
 
 <script>
   // optional: tie errors to the signed-in user
-  faultkeep.setUser({ id: "user-42", email: "user@example.com" });
+  errorTracker.setUser({ id: "user-42", email: "user@example.com" });
 </script>`;
 }
 
@@ -74,7 +74,7 @@ function onInvite(projectId: string, form: InviteForm, members: Member[]) {
   private invite: InviteForm = { email: "", error: "" },
 )>
   <head>
-    <title>Setup · {project.name} · faultkeep</title>
+    <title>Setup · {project.name} · Error Tracker</title>
     <meta name="description" content={`Setup for ${project.name}`}>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
@@ -99,7 +99,7 @@ function onInvite(projectId: string, form: InviteForm, members: Member[]) {
                   <dt>Ingest url</dt>
                   <dd><code>{origin}/api/events</code></dd>
                   <dt>Auth</dt>
-                  <dd>The key as <code>?key=</code>, an <code>X-Faultkeep-Key</code> header, or a <code>key</code> field in the body.</dd>
+                  <dd>The key as <code>?key=</code>, an <code>X-Error-Tracker-Key</code> header, or a <code>key</code> field in the body.</dd>
                 </dl>
               </CardContent>
             </Card>
@@ -113,7 +113,7 @@ function onInvite(projectId: string, form: InviteForm, members: Member[]) {
                     <pre><code>{snippet(origin, project.dsnKey)}</code></pre>
                     <Button variant="secondary" size="sm" class="copy-btn" onclick={() => copy(copied, "snippet", snippet(origin, project.dsnKey))}>{copied.copied === "snippet" ? "Copied" : "Copy"}</Button>
                   </div>
-                  <p>It reports uncaught errors and unhandled promise rejections. Call <code>faultkeep.capture(error)</code> to report one you caught.</p>
+                  <p>It reports uncaught errors and unhandled promise rejections. Call <code>errorTracker.capture(error)</code> to report one you caught.</p>
                 </div>
 
                 <div class="step stack">

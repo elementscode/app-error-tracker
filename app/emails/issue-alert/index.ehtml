@@ -33,7 +33,7 @@ import "./style.css";
       <p><a class="alert-button" href={link}>View the issue</a></p>
 
       <div class="email-footer">
-        <p>Sent by faultkeep to the members of {projectName}.</p>
+        <p>Sent by Error Tracker to the members of {projectName}.</p>
       </div>
     </div>
   </body>
