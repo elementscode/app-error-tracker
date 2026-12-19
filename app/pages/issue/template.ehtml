@@ -160,7 +160,7 @@ function onTick(now: { value: Date }) {
           </div>
 
           <div class="issue-actions row">
-            <NativeSelect size="sm" class="issue-assign" value={issue.assigneeId ?? ""} attrs={{ "aria-label": "Assignee" }} onchange={(e) => onAssign(issueView, issue, e)}>
+            <NativeSelect size="sm" class="issue-assign" value={issue.assigneeId ?? ""} aria-label="Assignee" onchange={(e) => onAssign(issueView, issue, e)}>
               <option value="">Unassigned</option>
               <option e:for={m of members} value={m.id}>{m.name}</option>
             </NativeSelect>
